@@ -28,6 +28,9 @@ I'm a creative technologist in Spokane, Washington. I spent my career making thi
 ## What I'm building
 
 <!-- PROJECTS:START — generated from projects.yml by scripts/update_profile.py; edit projects.yml, not this list -->
+**The platform**
+- [Sane](https://github.com/tortu-ai/sane): Python, FastAPI and React, so each new app starts with auth, data and UI already solved.
+
 **Tools my family actually uses**
 - [Bugout](https://github.com/dougdaulton/bugout): watches for disasters and plans the evacuation.
 - [Stax](https://github.com/dougdaulton/stax): tasks for families and small teams.

@@ -5,7 +5,6 @@ These projects aren't public yet. Each one moves to my [main page](README.md), w
 <!-- COMING:START — generated from projects.yml by scripts/update_profile.py; edit projects.yml, not this list -->
 ### The platform
 
-- **Sane**: Python, FastAPI and React, so each new app starts with auth, data and UI already solved.
 - **Helm**: one morning view of my mail, costs, agents and to-dos, built from plugins.
 
 ### Tools my family actually uses
