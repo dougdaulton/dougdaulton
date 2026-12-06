@@ -1,8 +1,10 @@
 name: Update README feeds
-# Once a day, and whenever projects.yml or the script changes on main:
+# Once a day, and whenever projects.yml, the script or this file changes on main:
 #   1. scripts/update_profile.py rebuilds the project lists (README.md and
 #      WORKING-ON.md) and the Recent releases section from projects.yml.
-#   2. blog-post-workflow writes the 3 newest Substack posts into README.md.
+#   2. blog-post-workflow writes the 3 newest posts from the Field Notes
+#      section of Doug's Substack into README.md. While the section has no
+#      posts the step changes nothing and doesn't fail the run.
 # Both commit as github-actions[bot]. A push made with GITHUB_TOKEN doesn't
 # start another run, so this can't loop.
 on:
@@ -10,7 +12,7 @@ on:
     - cron: "0 13 * * *"   # 5 AM Pacific
   push:
     branches: [main]
-    paths: [projects.yml, scripts/update_profile.py]
+    paths: [projects.yml, scripts/update_profile.py, .github/workflows/update-readme.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -41,9 +43,22 @@ jobs:
             git commit -am "Update project lists"
             git push
           fi
+      - name: Check the Field Notes feed
+        env:
+          FEED: https://www.refsig.ai/s/field-notes/feed
+        run: |
+          code=$(curl -s -o feed.xml -w '%{http_code}' -L "$FEED" || true)
+          items=$(grep -o '<item>' feed.xml 2>/dev/null | wc -l || true)
+          if [ "$code" = "200" ] && grep -q '<rss' feed.xml; then
+            echo "::notice title=Field Notes feed::OK, $items posts"
+          else
+            echo "::warning title=Field Notes feed::not readable (HTTP $code); Latest writing left as is"
+          fi
+          rm -f feed.xml
       - uses: gautamkrishnar/blog-post-workflow@v1
+        continue-on-error: true
         with:
-          feed_list: "https://refsig.ai/feed"
+          feed_list: "https://www.refsig.ai/s/field-notes/feed"
           comment_tag_name: BLOG-POST-LIST
           max_post_count: 3
       # Add when the podcast feed exists:
