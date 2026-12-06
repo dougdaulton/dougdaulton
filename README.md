@@ -20,42 +20,30 @@ I'm a creative technologist in Spokane, Washington. I spent my career making thi
 
 - 🎬 Before code, I made **films, podcasts, live events and tabletop games**, including work on *Train Dreams*.
 - 🐢 I run **[Tortu](https://tortu.ai)**, a small studio for ethical AI and graceful media.
-- 🧱 I'm building **[Sane](https://github.com/tortu-ai/sane)**, a Python platform for AI-native apps, and **[Helm](https://github.com/tortu-ai/helm)**, my dashboard of dashboards.
+- 🧱 I'm building **[Sane](WORKING-ON.md)**, a Python platform for AI-native apps, and **[Helm](WORKING-ON.md)**, my dashboard of dashboards.
 - ✍️ I [write on Substack](https://refsig.ai) about where AI meets media, and a podcast on the same is coming in 2027.
 - 🔍 I review and red-team AI models' text and video output, and I'm drawn to model behavior and alignment work.
 <!-- optional, your call: - 🧭 Open to senior product roles at mission-driven tech and media companies. -->
 
 ## What I'm building
 
-**The platform**
-- [Sane](https://github.com/tortu-ai/sane): Python, FastAPI and React, so each new app starts with auth, data and UI already solved.
-- [Helm](https://github.com/tortu-ai/helm): one morning view of my mail, costs, agents and to-dos, built from plugins.
-
+<!-- PROJECTS:START — generated from projects.yml by scripts/update_profile.py; edit projects.yml, not this list -->
 **Tools my family actually uses**
 - [Bugout](https://github.com/dougdaulton/bugout): watches for disasters and plans the evacuation.
 - [Stax](https://github.com/dougdaulton/stax): tasks for families and small teams.
-- [Gearbox](https://github.com/dougdaulton/gearbox): home inventory, from phone photo to serial number.
-- [Pimenton](https://github.com/dougdaulton/pimenton): a manager for my Paprika recipe library.
-- [Tigre](https://github.com/dougdaulton/tigre) · [Roomies](https://github.com/dougdaulton/roomies) · [Mushin](https://github.com/dougdaulton/mushin): fitness, shared houses and focus.
+<!-- PROJECTS:END -->
 
-**Making things**
-- [WoodGlue](https://github.com/dougdaulton/woodglue): AI-assisted woodworking plans in Blender.
+Want to see what I'm working on and what's coming? [Here's the list](WORKING-ON.md).
 
-**Career and research**
-- [Elemental CV](https://github.com/tortu-ai/elemental.cv): career history and certifications, kept in one place.
-- [Omoikane](https://github.com/dougdaulton/omoikane): scholarship discovery.
-- [PlatScout](https://github.com/dougdaulton/platscout): finding distressed properties in public data.
-
-**How I build**
-- [tortu-canon](https://github.com/tortu-tools/tortu-canon): the principles every project follows. Lean glue code, proven open source, nothing reinvented.
-- [tortu-mcp](https://github.com/tortu-tools/tortu-mcp) · [tortu-agents](https://github.com/tortu-tools/tortu-agents) · [repo-review](https://github.com/tortu-tools/repo-review): the tooling behind it.
-
-<!-- List only repos that are public at launch. Link each project to its best home: repo, live site, notebook, doc or video. -->
+<!-- RELEASES:START — generated; stays empty until a public project has a release -->
+<!-- RELEASES:END -->
 
 ## Latest writing
 
 <!-- BLOG-POST-LIST:START -->
 <!-- BLOG-POST-LIST:END -->
+
+[All posts](https://refsig.ai/archive)
 
 <!-- Once the podcast feed exists, add a "Latest episodes" heading here with PODCAST-LIST start and end markers. -->
 

@@ -1,0 +1,27 @@
+name: Link check
+# Every Monday, check the links on the profile pages. A broken link (404 and
+# the like) turns this run red, and GitHub emails Doug about the failed run.
+# LinkedIn turns away link checkers, so it's skipped; email links too.
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays, 6 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude-mail
+            --exclude "linkedin\.com"
+            --accept 200,206,429
+            README.md WORKING-ON.md OPEN-SOURCE.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

@@ -1,0 +1,75 @@
+# Doug's projects, in the order they appear.
+#
+# Once a day (and whenever this file changes on main) the "Update README feeds"
+# workflow checks each repo on GitHub:
+#   * a PUBLIC repo is listed, with its link, under "What I'm building" on README.md
+#   * a repo that isn't public yet is described, without a link, on WORKING-ON.md
+# Making a repo public moves it onto the README on the next run; nothing to edit here.
+#
+# Fields: name, repo (owner/name), description.
+#   link: optional. The project's best home (live site, doc, video) if not the repo.
+#   show: false keeps a project off both pages.
+
+groups:
+  - name: The platform
+    projects:
+      - name: Sane
+        repo: tortu-ai/sane
+        description: Python, FastAPI and React, so each new app starts with auth, data and UI already solved.
+      - name: Helm
+        repo: tortu-ai/helm
+        description: one morning view of my mail, costs, agents and to-dos, built from plugins.
+
+  - name: Tools my family actually uses
+    projects:
+      - name: Bugout
+        repo: dougdaulton/bugout
+        description: watches for disasters and plans the evacuation.
+      - name: Stax
+        repo: dougdaulton/stax
+        description: tasks for families and small teams.
+      - name: Gearbox
+        repo: dougdaulton/gearbox
+        description: home inventory, from phone photo to serial number.
+      - name: Pimenton
+        repo: dougdaulton/pimenton
+        description: a manager for my Paprika recipe library.
+      - name: Tigre
+        repo: dougdaulton/tigre
+        description: fitness.
+      - name: Roomies
+        repo: dougdaulton/roomies
+        description: shared houses.
+      - name: Mushin
+        repo: dougdaulton/mushin
+        description: focus.
+
+  - name: Making things
+    projects:
+      - name: WoodGlue
+        repo: dougdaulton/woodglue
+        description: AI-assisted woodworking plans in Blender.
+
+  - name: Career and research
+    projects:
+      - name: Elemental CV
+        repo: tortu-ai/elemental.cv
+        description: career history and certifications, kept in one place.
+      - name: Omoikane
+        repo: dougdaulton/omoikane
+        description: scholarship discovery.
+      - name: PlatScout
+        repo: dougdaulton/platscout
+        description: finding distressed properties in public data.
+
+  - name: How I build
+    projects:
+      - name: tortu-canon
+        repo: tortu-tools/tortu-canon
+        description: the principles every project follows. Lean glue code, proven open source, nothing reinvented.
+      - name: tortu-mcp
+        repo: tortu-tools/tortu-mcp
+        description: the tooling behind it.
+      - name: tortu-agents
+        repo: tortu-tools/tortu-agents
+        description: the tooling behind it.

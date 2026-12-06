@@ -1,20 +1,51 @@
 name: Update README feeds
+# Once a day, and whenever projects.yml or the script changes on main:
+#   1. scripts/update_profile.py rebuilds the project lists (README.md and
+#      WORKING-ON.md) and the Recent releases section from projects.yml.
+#   2. blog-post-workflow writes the 3 newest Substack posts into README.md.
+# Both commit as github-actions[bot]. A push made with GITHUB_TOKEN doesn't
+# start another run, so this can't loop.
 on:
   schedule:
     - cron: "0 13 * * *"   # 5 AM Pacific
+  push:
+    branches: [main]
+    paths: [projects.yml, scripts/update_profile.py]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
 jobs:
   feeds:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild project lists and releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pyyaml==6.0.2
+          python scripts/update_profile.py
+          if git diff --quiet; then
+            echo "Project lists unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Update project lists"
+            git push
+          fi
       - uses: gautamkrishnar/blog-post-workflow@v1
         with:
           feed_list: "https://refsig.ai/feed"
           comment_tag_name: BLOG-POST-LIST
-          max_post_count: 5
+          max_post_count: 3
       # Add when the podcast feed exists:
       # - uses: gautamkrishnar/blog-post-workflow@v1
       #   with:
