@@ -43,22 +43,38 @@ jobs:
             git commit -am "Update project lists"
             git push
           fi
-      - name: Check the Field Notes feed
+      # Substack has no /s/<section>/feed address (it returns 404). A section's
+      # feed is /feed?sectionId=<number>, and the section page names that
+      # number in its HTML, so look it up on every run.
+      - name: Find the Field Notes feed
+        id: feed
         env:
-          FEED: https://www.refsig.ai/s/field-notes/feed
+          SECTION: https://www.refsig.ai/s/field-notes
         run: |
-          code=$(curl -s -o feed.xml -w '%{http_code}' -L "$FEED" || true)
-          items=$(grep -o '<item>' feed.xml 2>/dev/null | wc -l || true)
-          if [ "$code" = "200" ] && grep -q '<rss' feed.xml; then
-            echo "::notice title=Field Notes feed::OK, $items posts"
-          else
-            echo "::warning title=Field Notes feed::not readable (HTTP $code); Latest writing left as is"
+          page=$(curl -sL -A "Mozilla/5.0" "$SECTION" || true)
+          id=$(printf '%s' "$page" | grep -oE 'sectionId=[0-9]+' | head -1 | cut -d= -f2 || true)
+          if [ -z "$id" ]; then
+            id=$(printf '%s' "$page" | grep -oE '"id":[0-9]+,[^{}]{0,300}"slug":"field-notes"' | head -1 | grep -oE '^"id":[0-9]+' | cut -d: -f2 || true)
           fi
+          if [ -z "$id" ]; then
+            echo "::warning title=Field Notes feed::section number not found on $SECTION; Latest writing left as is"
+            exit 0
+          fi
+          url="https://www.refsig.ai/feed?sectionId=$id"
+          code=$(curl -s -o feed.xml -w '%{http_code}' -L "$url" || true)
+          items=$(grep -o '<item>' feed.xml 2>/dev/null | wc -l || true)
           rm -f feed.xml
+          if [ "$code" = "200" ]; then
+            echo "::notice title=Field Notes feed::$url OK, $items posts"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Field Notes feed::$url returned HTTP $code; Latest writing left as is"
+          fi
       - uses: gautamkrishnar/blog-post-workflow@v1
+        if: steps.feed.outputs.url != ''
         continue-on-error: true
         with:
-          feed_list: "https://www.refsig.ai/s/field-notes/feed"
+          feed_list: ${{ steps.feed.outputs.url }}
           comment_tag_name: BLOG-POST-LIST
           max_post_count: 3
       # Add when the podcast feed exists:
