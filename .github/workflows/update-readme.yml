@@ -1,0 +1,23 @@
+name: Update README feeds
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 5 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://refsig.ai/feed"
+          comment_tag_name: BLOG-POST-LIST
+          max_post_count: 5
+      # Add when the podcast feed exists:
+      # - uses: gautamkrishnar/blog-post-workflow@v1
+      #   with:
+      #     feed_list: "PODCAST_RSS_URL"
+      #     comment_tag_name: PODCAST-LIST
+      #     max_post_count: 3
