@@ -41,6 +41,9 @@ Want to see what I'm working on and what's coming? [Here's the list](WORKING-ON.
 ## Latest writing
 
 <!-- BLOG-POST-LIST:START -->
+- [The Price of Willful Ignorance](https://www.refsig.ai/p/the-price-of-willful-ignorance)
+- [The Last Generation of NFL Fans?](https://www.refsig.ai/p/the-last-generation-of-nfl-fans)
+- [Thunderbolts](https://www.refsig.ai/p/thunderbolts)
 <!-- BLOG-POST-LIST:END -->
 
 [All posts](https://refsig.ai/archive)
