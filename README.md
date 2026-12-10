@@ -39,6 +39,9 @@ I'm a creative technologist in Spokane, Washington. I spent my career making thi
 Want to see what I'm working on and what's coming? [Here's the list](WORKING-ON.md).
 
 <!-- RELEASES:START — generated; stays empty until a public project has a release -->
+## Recent releases
+
+- Sane: [sane-ui 0.1.1](https://github.com/tortu-community/sane/releases/tag/ui/v0.1.1), Dec 9, 2026
 <!-- RELEASES:END -->
 
 ## Latest writing
